@@ -4,5 +4,34 @@
   "grounded": true,
   "source_ref": "kira_rehberi.md#Depozito",
   "rationale": "Kısa gerekçe (yalnızca getirilen kurala dayanır).",
-  "alt_draft": "Daha dengeli alternatif madde taslağı."
+  "alt_draft": "Daha dengeli alternatif madde taslağı.",
+  "schema_version": "2.0",
+  "reranker_score": 0.91,
+  "agent_trace": {
+    "retrieval_agent": {
+      "top_k": 8,
+      "reranker_used": true,
+      "conflict_detected": false,
+      "missing_info": false
+    },
+    "risk_agent": {
+      "triggered_rule": "Depozito iade koşulu ihlali",
+      "confidence_note": "Kaynağa tam dayalı"
+    },
+    "auditor_agent": {
+      "verdict": "approved",
+      "hallucination_flag": false
+    }
+  },
+  "human_approval": {
+    "required": true,
+    "status": "pending",
+    "reviewer_note": ""
+  },
+  "execution_meta": {
+    "model": "gpt-4o-mini",
+    "mcp_tool_used": "get_rule_template",
+    "api_status": 200,
+    "latency_ms": 1420
+  }
 }
