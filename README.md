@@ -10,3 +10,4 @@
 - `src/mock_api.py`: `404`/`500` hata durumlarını simüle eden ve onaylanan kayıtları `POST /reviews` ile alan FastAPI servisi.
 - `src/mcp_server.py`: `rules://list` kaynağını ve depozito üst sınır/revizyon notu araçlarını sunan FastMCP sunucusu.
 - `src/hitl_flow.py`: Araçları ve REST kontrollerini koşup `onay`/`ret` kararını `logs/traces.jsonl` dosyasına işleyen akış.
+- `logs/traces.jsonl`: GitHub web'den kod çalıştıramadığın için hocanın istediği onay/ret + 404/500 kayıt örneği şimdilik burada.
