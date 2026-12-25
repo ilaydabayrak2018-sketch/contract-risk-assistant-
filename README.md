@@ -24,7 +24,8 @@ Kira sözleşmeleri, ev/yurt kuralları ve abonelik şartlarındaki riskli madde
 
 ## Modeller, RAG Yapılandırması ve Geri Dönüş (Rollback)
 - **Embedding modeli:** OpenAI `text-embedding-3-small` (`Yüksek Kalite` dizin yöntemi; Türkçe/çok dilli metinlerde hızlı ve düşük maliyetli anlamsal arama için seçildi). Dify Cloud arayüzünde OpenAI yapay zeka kredisi `200/200` (`Krediler tükendi`) uyarısı görülmüş olup alternatif olarak `Gemini API KEY 1` üzerinde `gemini-embedding-001` tanımlıdır.
-- **LLM:** Dify V3 güncel akışta **Gemini 3.5 Flash-Lite** (Dify Cloud üzerinden düşük gecikme ve kota/maliyet dengesi nedeniyle seçildi); önceki A/B ve HITL ekran kayıtlarında **gpt-4o-mini**.- **RAG ve Geri Alım (Retrieval) Yapılandırması:**
+- **LLM:** Dify V3 güncel akışta **Gemini 3.5 Flash-Lite** (Dify Cloud üzerinden düşük gecikme ve kota/maliyet dengesi nedeniyle seçildi); önceki A/B ve HITL ekran kayıtlarında **gpt-4o-mini**.
+- **RAG ve Geri Alım (Retrieval) Yapılandırması:**
   - Bilgi tabanı: `sozlesme_kurallari_v2_rerank` (`5` belge, `4` bağlantılı uygulama)
   - Parçalama / dizin yöntemi: `General` yığın yapısı, `Yüksek Kalite` dizin yöntemi
   - Arama ve Reranker: `Hibrit Arama` → `Ağırlıklı Puan` (`0.7` anlamsal / `0.3` anahtar kelime; `qwen3-rerank` kredi tükenmesi sonrası fallback ile doğrulandı). Vektör vs. hibrit/reranker sıralama değişimi `YZU Yapılacaklar.docx` kanıtlarıyla gösterildi.
