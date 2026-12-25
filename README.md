@@ -13,7 +13,7 @@ Kira sözleşmeleri, ev/yurt kuralları ve abonelik şartlarındaki riskli madde
 
 ## Mimari ve Görev Devri
 - **Dify V3 Zinciri:** `KNOWLEDGE RETRIEVAL` (`sozlesme_kurallari_v2_rerank`) → `Ajan 1 (Kanıt)` → `Ajan 2 (Risk & Revizyon)` → `Ajan 3 (Denetim)` → `HITL (Onay/Ret)` → `ANSWER`
-- **MCP ve Yerel Servisler:** `src/mcp_server.py` (`list_rule_files`, `calculate_deposit_limit_gap`, `format_redraft_note`), `src/mock_api.py`, `src/hitl_flow.py`
+- **MCP ve Yerel Servisler:** `src/mcp_server.py` (resource: `rules://list` / `list_rule_files`; tool: `calculate_deposit_limit_gap`, `format_redraft_note`), `src/mock_api.py`, `src/hitl_flow.py` (araç fonksiyonlarını doğrudan Python import ile çağırır)
 - **Ortam Değişkenleri (`.env.example`):** `OPENAI_API_KEY`, `DIFY_API_KEY`, `MCP_SERVER_URL=http://localhost:8001/mcp`, `API_BASE_URL=http://localhost:8000` (Mock API için esas alınan port **8000**'dir; `src/mock_api.py` sabit port tanımlamaz ve `uvicorn src.mock_api:app --reload --port 8000` ile çalıştırılır. Önceki `127.0.0.1:8001` mock API notu ortam/doküman farkından kaynaklanır.)
 - **İzler ve Kanıtlar:** `logs/traces.jsonl`, `değerlendirme/ab_results_v3_hitl.csv`, `değerlendirme/summary_metrics.md`, `değerlendirme/A_approve.png`, `değerlendirme/A_reject.png`, `değerlendirme/B_approve.png`, `değerlendirme/B_reject.png`
 
@@ -37,10 +37,12 @@ Kira sözleşmeleri, ev/yurt kuralları ve abonelik şartlarındaki riskli madde
 
 ## Kurulum ve Çalıştırma
 - **Ortam değişkenleri:** `.env.example` dosyasını `.env` olarak kopyalayıp kendi anahtarlarınızı girin (`.env` repoya eklenmez). Aktif Gemini anahtarı Dify Cloud üzerinde tanımlıdır.
+- **Bağımlılıklar:** `pip install -r requirements.txt`
 - **Mock API başlatma (`8000`):** `uvicorn src.mock_api:app --reload --port 8000`
-- **MCP ve HITL akışı:** Yerel MCP sunucusu (`src/mcp_server.py`, `http://localhost:8001/mcp`) ve yerel onay/kayıt akışı (`src/hitl_flow.py`) Python ortamında çalıştırılır.
+- **HITL akışı çalıştırma:** `python -m src.hitl_flow` (göreli import nedeniyle modül olarak çalıştırılır; `T01` için `200`, `404`, `500`, `ret` ve `onay` (`201`) izlerini `logs/traces.jsonl` dosyasına ekler)
+- **MCP sunucusu:** `src/mcp_server.py` argümansız `mcp.run()` ile yerel stdio modunda çalışır (ayrı bir HTTP `8001` sunucusu açmaz). `.env.example` içindeki `MCP_SERVER_URL=http://localhost:8001/mcp` önceki doküman taslağından kalan bir değerdir.
 - **Dify Cloud vs. Yerel MCP/API Sınırı:** Dify Cloud içindeki sohbet akışı onay/API durumunu simüle eder; gerçek MCP araç çağrıları ve REST API (`200/404/500`) entegrasyonu yerel Python katmanındadır.
-- **Sağlık kontrolü:** Mock API erişimi ve Dify `Önizleme` çalıştırması ile doğrulanır.
+- **Sağlık kontrolü:** `GET http://127.0.0.1:8000/health` (`{"status": "ok", "saved_reviews": ...}` döner) ve Dify `Önizleme` çalıştırması ile doğrulanır.
 
 ## Sınırlar ve Bilinen Hatalar
 - A/B testinde Dify Cloud ücretsiz model kotası (`Model quota has been exceeded`) nedeniyle `26/46` (`%56.5`) koşu `HTTP 400` ile durdu (`A: Soru 2–22`, `B: Soru 18–22`); `20/46` (`%43.5`) koşu tamamlandı (`A: 2/23`, `B: 18/23`). B Soru 11–17'de API `metadata.retriever_resources` boş döndü (`7/18`); eksik/metadata'sız alanlar boş/`N/A` bırakıldı.
