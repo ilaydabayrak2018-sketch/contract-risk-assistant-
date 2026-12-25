@@ -9,7 +9,7 @@ Kira sözleşmeleri, ev/yurt kuralları ve abonelik şartlarındaki riskli madde
 ## Mimari ve Görev Devri
 - **Dify V3 Zinciri:** `KNOWLEDGE RETRIEVAL` (`sozlesme_kurallari_v2_rerank`) → `Ajan 1 (Kanıt)` → `Ajan 2 (Risk & Revizyon)` → `Ajan 3 (Denetim)` → `HITL (Onay/Ret)` → `ANSWER`
 - **MCP ve Yerel Servisler:** `src/mcp_server.py` (`list_rule_files`, `calculate_deposit_limit_gap`, `format_redraft_note`), `src/mock_api.py`, `src/hitl_flow.py`
-- **Ortam Değişkenleri (`.env.example`):** `OPENAI_API_KEY`, `DIFY_API_KEY`, `MCP_SERVER_URL=http://localhost:8001/mcp`, `API_BASE_URL=http://localhost:8000` *(not: bazı yerel/doküman komutlarında mock API `--port 8000` ile çalıştırılmıştır)*
+- **Ortam Değişkenleri (`.env.example`):** `OPENAI_API_KEY`, `DIFY_API_KEY`, `MCP_SERVER_URL=http://localhost:8001/mcp`, `API_BASE_URL=http://localhost:8000` (Mock API için esas alınan port **8000**'dir; `src/mock_api.py` sabit port tanımlamaz ve `uvicorn src.mock_api:app --reload --port 8000` ile çalıştırılır. Önceki `127.0.0.1:8001` mock API notu ortam/doküman farkından kaynaklanır.)
 - **İzler ve Kanıtlar:** `logs/traces.jsonl`, `değerlendirme/ab_results_v3_hitl.csv`, `değerlendirme/summary_metrics.md`, `değerlendirme/A_approve.png`, `değerlendirme/A_reject.png`, `değerlendirme/B_approve.png`, `değerlendirme/B_reject.png`
 
 ## Modeller, Sürüm Sabitleme ve Geri Dönüş (Rollback)
