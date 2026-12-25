@@ -1,1 +1,23 @@
-
+id,kategori,soru,beklenen_risk_odagi
+1,kira,Kira sözleşmesinde 'Kiracı 3 aylık kira bedeli tutarında depozito öder' maddesi yer alıyor. Güncel politikaya göre riskli mi?,Depozito sınırı ve ek protokol uyumu
+2,kira,Kira sözleşmesinde depozito iade süresi hiç yazılmamışsa ne gibi risk oluşturur?,Belirsiz iade süresi
+3,kira,Ev sahibi kira artış oranını tek taraflı belirleyebilir maddesi geçerli ve dengeli mi?,Tek taraflı ücret artışı
+4,kira,Erken tahliye halinde kiracının kalan tüm yılın kirasını ödemesi şartı riskli mi?,Ağır cezai şart
+5,kira,Olağan aşınma ve yıpranma masraflarının tamamının kiracıya yüklenmesi uygun mu?,Masraf dağılım dengesizliği
+6,kira,Ev sahibi önceden haber vermeden konutu kontrol edebilir maddesi hangi riskleri taşır?,Konut dokunulmazlığı ve bildirim eksikliği
+7,kira,Kira bedelinin yabancı para cinsinden belirlenmesi ve kur artışının tamamen kiracıya yansıtılması riskli mi?,Kur ve ödeme riski
+8,kira,Alt kiralama yasağına ek olarak kısa süreli misafir kabulünün de sınırlandırılması dengeli mi?,Kullanım hakkı kısıtlaması
+9,yurt,Yurt sözleşmesinde hiçbir gerekçe göstermeden tek taraflı kayıt silme yetkisi bulunuyor. Riskli mi?,Tek taraflı fesih yetkisi
+10,yurt,Yurt yönetiminin dönem ortasında barınma ücretini artırabilmesi maddesi adil mi?,Belirsiz ve tek taraflı fiyat değişikliği
+11,yurt,Oda değişikliğinin öğrenci onayı olmadan 24 saat içinde uygulanabilmesi risk oluşturur mu?,Kısa bildirim ve keyfi değişiklik
+12,yurt,Yurt çıkışında depozito kesintisinin hangi hasarlara göre yapılacağı belirsizse risk nedir?,Belirsiz kesinti kriterleri
+13,yurt,Sağlık veya akademik mazeretli erken ayrılışlarda hiçbir ücret iadesi yapılmaması uygun mu?,İade kısıtlaması
+14,yurt,Giriş çıkış saatleri dışındaki her gecikme için yüksek para cezası uygulanması dengeli mi?,Orantısız ceza koşulu
+15,abonelik,Deneme süresi sonunda bildirim yapmadan otomatik ücret çekimi başlaması riskli mi?,Otomatik ücretlendirme ve şeffaflık
+16,abonelik,Abonelik iptalinin yalnızca telefon veya ıslak imzalı dilekçe ile yapılabilmesi haksız şart oluşturur mu?,İptal sürecinde zorluk
+17,abonelik,Hizmet sağlayıcının abonelik ücretini önceden bildirmeden artırması maddesi riskli mi?,Bildirimsiz fiyat artışı
+18,abonelik,Yıllık abonelikte erken iptal halinde hem iade yapılmaması hem ek cayma bedeli alınması riskli mi?,Çifte cayma yaptırımı
+19,abonelik,Hizmet kesintilerinde şirketin hiçbir sorumluluk kabul etmemesi maddesi dengeli mi?,Sorumluluk reddi
+20,abonelik,Kişisel verilerin belirsiz üçüncü taraflarla süresiz paylaşılabileceği maddesi riskli mi?,Veri gizliliği ve açık rıza
+21,ortak,Uyuşmazlıklarda erişimi zor uzak bir şehir mahkemesinin tek yetkili kılınması riskli mi?,Yetki şartı dengesizliği
+22,ortak,Otomatik yenileme olan sözleşmede fesih bildirim süresinin 90 gün önceye bağlanması dengeli mi?,Uzun fesih ihbar süresi
