@@ -6,8 +6,7 @@ from .mcp_server import calculate_deposit_limit_gap, format_redraft_note
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS_DIR = ROOT / "logs"
-API_BASE = "http://127.0.0.1:8001"
-
+API_BASE = "http://127.0.0.1:8000"
 
 def execute_with_hitl(
     clause_id: str,
