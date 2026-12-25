@@ -18,8 +18,8 @@ Kira sözleşmeleri, ev/yurt kuralları ve abonelik şartlarındaki riskli madde
 - **İzler ve Kanıtlar:** `logs/traces.jsonl`, `değerlendirme/ab_results_v3_hitl.csv`, `değerlendirme/summary_metrics.md`, `değerlendirme/A_approve.png`, `değerlendirme/A_reject.png`, `değerlendirme/B_approve.png`, `değerlendirme/B_reject.png`
 
 ## Veri Kaynakları ve Güvenlik Beyanı
-- **Kural belgeleri (`kurallar/`):** 5 adet sentetik kural dosyası (`sozlesme_kurallari_v2_rerank` bilgi tabanında indekslidir).
-- **Test verisi (`test_verisi/`):** Değerlendirmede kullanılan `test_set_20plus.csv` (22 sorgu) burada yer alır.
+- **Kural belgeleri (`kurallar/`):** 5 adet sentetik kural dosyası (`abonelik_sartlari.md`, `kira_rehberi.md`, `kira_rehberi_v2_ek_protokol.md`, `kvkk_ve_gizlilik_kurallari.md`, `yurt_kurallari.md`); `sozlesme_kurallari_v2_rerank` bilgi tabanında indekslidir.
+- **Test verisi (`test_verisi/` ve `değerlendirme/`):** `test_verisi/` altında `etiketli_maddeler.csv` ve `etiketli_maddeler_v2.csv`; A/B değerlendirmesinde kullanılan `test_set_20plus.csv` (22 sorgu) ise `değerlendirme/test_set_20plus.csv` yolundadır.
 - **Sentetik veri beyanı:** Projede gerçek kişisel veri veya yetkisiz gerçek sistem kullanılmamıştır; tüm sözleşme maddeleri, kural rehberleri ve API işlemleri sentetiktir.
 
 ## Modeller, RAG Yapılandırması ve Geri Dönüş (Rollback)
