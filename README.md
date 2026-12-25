@@ -6,6 +6,11 @@ Kira sözleşmeleri, ev/yurt kuralları ve abonelik şartlarındaki riskli madde
 - Hedef senaryo: Sözleşme maddelerindeki riskli, eksik veya çelişkili hükümleri kural rehberleriyle karşılaştırıp insan onayına (HITL) bağlı revizyon/kayıt akışı üretmek.
 - Kayıtlı A/B ölçümü (`v3_hitl.yml5.ifpkg` vs. `v3_hitl_ab6.ifpkg`): `test_set_20plus.csv` (22 sorgu / 46 planlanan koşu) üzerinde `20/46` (`%43.5`) tamamlandı (`A: 2/23`, `B: 18/23`), `26/46` (`%56.5`) koşu `HTTP 400` kota hatasıyla durdu, toplam `35344` token (`A: 4301`, `B: 31043`), `onaysiz_islem = 0`.
 
+## Hedef Kullanıcı, Mevcut Süreç ve Sağlanan Fayda
+- **Hedef kullanıcı:** Kira sözleşmesi, yurt/ev kuralı veya abonelik şartlarını imzalamadan önce riskli ve çelişkili maddeleri kontrol eden öğrenciler, kiracılar ve bireysel kullanıcılar.
+- **Bugün nasıl yapılıyor (manuel süreç):** Kullanıcı birden fazla uzun belgeyi (`kira_rehberi.md`, ek protokoller, yurt ve abonelik metinleri) tek tek açıp anahtar kelimeyle tarıyor; eski sürüm ile güncel v2.0 kuralı arasındaki farkı gözle karşılaştırıyor, ardından kendi revizyon notunu elle çıkarıyor. Bu süreçte özellikle eş anlamlı ifadelerin (*güvence bedeli* gibi) atlanması, güncel ek protokolün gözden kaçması ve tekrar eden kontrol yükü hata ile zaman kaybına yol açıyor.
+- **Beklenen somut fayda:** Sistem ilgili güncel/eski belgeleri birlikte getirip çelişkiyi ve risk seviyesini denetim kontrolünden geçirerek yapılandırılmış çıktı üretir; son karar insan onayında (`HITL`) kalarak yetkisiz kayıt riski sıfırda tutulur (`onaysiz_islem = 0`).
+
 ## Mimari ve Görev Devri
 - **Dify V3 Zinciri:** `KNOWLEDGE RETRIEVAL` (`sozlesme_kurallari_v2_rerank`) → `Ajan 1 (Kanıt)` → `Ajan 2 (Risk & Revizyon)` → `Ajan 3 (Denetim)` → `HITL (Onay/Ret)` → `ANSWER`
 - **MCP ve Yerel Servisler:** `src/mcp_server.py` (`list_rule_files`, `calculate_deposit_limit_gap`, `format_redraft_note`), `src/mock_api.py`, `src/hitl_flow.py`
