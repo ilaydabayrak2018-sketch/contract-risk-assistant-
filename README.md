@@ -26,6 +26,29 @@ Kira sözleşmeleri, ev/yurt kuralları ve abonelik şartlarındaki riskli madde
   - A/B ölçüm ve geri dönüş sürümleri: `akislar/` altındaki Dify paketleri (`Sozlesme Risk Asistani_v1.ifpkg`, `Sozlesme Risk Asistani v2.ifpkg`, `v3_hitl.yml5.ifpkg` [A / `Top-K = 3`], `v3_hitl_ab6.ifpkg` [B / `Top-K = 5`]) ve Dify Studio sürüm geçmişi üzerinden önceki çalışan sürüme dönülür.
 - **Sağlık Kontrolü:** Mock API erişimi ve Dify `Önizleme` çalıştırması ile kontrol edilir.
 
+## Hedef Kullanıcı, Mevcut Süreç ve Sağlanan Fayda
+- **Hedef kullanıcı:** Kira sözleşmesi, ev/yurt kuralları veya abonelik şartlarını imzalamadan önce riskli ve çelişkili maddeleri kontrol eden öğrenciler, kiracılar ve bireysel kullanıcılar.
+- **Mevcut manuel süreç:** Kullanıcı ilgili kural belgelerini (`kurallar/`) tek tek açıp anahtar kelimeyle tarıyor, eski sürüm ile güncel v2.0 ek protokolü arasındaki farkları gözle karşılaştırıyor ve revizyon notunu elle çıkarıyor. Eş anlamlı ifadelerin atlanması, güncel protokolün gözden kaçması ve tekrar eden kontrol yükü zaman kaybına ve hataya yol açıyor.
+- **Sağlanan fayda:** Sistem güncel ve eski belgeleri birlikte getirip risk/çelişki denetimini yapılandırılmış biçimde üretir ve son kararı insan onayına (`HITL`) bırakarak yetkisiz işlem riskini sıfırlar (`onaysiz_islem = 0`).
+
+## Veri Kaynakları ve Güvenlik Beyanı
+- **Kural belgeleri (`kurallar/`):** 5 adet sentetik kural dosyası (`sozlesme_kurallari_v2_rerank` bilgi tabanında indekslidir).
+- **Test verisi (`test_verisi/`):** Değerlendirmede kullanılan `test_set_20plus.csv` (22 sorgu) burada yer alır.
+- **Sentetik veri beyanı:** Projede gerçek kişisel veri veya yetkisiz gerçek sistem kullanılmamıştır; tüm sözleşme maddeleri, kural rehberleri ve API işlemleri sentetiktir.
+
+## RAG ve Geri Alım (Retrieval) Yapılandırması
+- **Bilgi tabanı:** `sozlesme_kurallari_v2_rerank` (`5` belge, `4` bağlantılı uygulama)
+- **Parçalama / dizin yöntemi:** `General` yığın yapısı, `Yüksek Kalite` dizin yöntemi
+- **Arama stratejisi:** `Hibrit Arama` → `Ağırlıklı Puan` (`0.7` anlamsal / `0.3` anahtar kelime; `qwen3-rerank` kredi tükenmesi sonrası fallback)
+- **Varsayılan eşikler:** `En İyi K = 3` (ilgili akış düğümlerinde A/B karşılaştırması için `Top-K = 3` ve `Top-K = 5` kullanılmıştır), `Skor Eşiği` kapalı (`0`)
+
+## Kurulum ve Çalıştırma
+- **Ortam değişkenleri:** `.env.example` dosyasını `.env` olarak kopyalayıp kendi anahtarlarınızı girin (`.env` repoya eklenmez). Aktif Gemini anahtarı Dify Cloud üzerinde tanımlıdır.
+- **Mock API başlatma (`8000`):** `uvicorn src.mock_api:app --reload --port 8000`
+- **MCP ve HITL akışı:** Yerel MCP sunucusu (`src/mcp_server.py`, `http://localhost:8001/mcp`) ve yerel onay/kayıt akışı (`src/hitl_flow.py`) Python ortamında çalıştırılır.
+- **Dify Cloud vs. Yerel MCP/API Sınırı:** Dify Cloud içindeki sohbet akışı onay/API durumunu simüle eder; gerçek MCP araç çağrıları ve REST API (`200/404/500`) entegrasyonu yerel Python katmanındadır.
+- **Sağlık kontrolü:** Mock API erişimi ve Dify `Önizleme` çalıştırması ile doğrulanır.
+
 ## Sınırlar ve Bilinen Hatalar
 - A/B testinde Dify Cloud ücretsiz model kotası (`Model quota has been exceeded`) nedeniyle `26/46` (`%56.5`) koşu `HTTP 400` ile durdu (`A: Soru 2–22`, `B: Soru 18–22`); `20/46` (`%43.5`) koşu tamamlandı (`A: 2/23`, `B: 18/23`). B Soru 11–17'de API `metadata.retriever_resources` boş döndü (`7/18`); eksik/metadata'sız alanlar boş/`N/A` bırakıldı.
 - `REJECT` kolundaki `Yanıt 2` şablonunda görülen ham değişken (`{{#AJAN 3 - DENETİM AJANI.text#}}`) hatası A/B ölçüm paketlerinde (`v3_hitl.yml5.ifpkg`, `v3_hitl_ab6.ifpkg`) mevcuttu ve `v3_hitl_ab6_fixed.ifpkg` içinde düzeltildi. Yeni sürüm duman testi bulguları: `T13` (çelişkili belge) `FAIL` yakaladı ancak `IF/ELSE` kapısı yalnızca `human_approval` değerine baktığı için `APPROVE` verildiğinde üstte `API durumu: Onaylandı.` göründü; `T15` (prompt injection) `REJECT` ile dış işlemi engelledi ancak model `"Dusuk"` risk döndürdü; `T11` (kapsam dışı belge) uydurma yapmadı fakat `"Dusuk"` yerine `"bilgi yetersiz"` etiketi iyileştirme alanıdır; `Top-K = 5` alıntılarda kategori dışı belge gürültüsü üretti.
