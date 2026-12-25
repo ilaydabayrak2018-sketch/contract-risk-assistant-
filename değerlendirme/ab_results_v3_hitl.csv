@@ -1,47 +1,47 @@
 id,surum,human_approval,api_status,onaysiz_islem,gorev_tamamlandi,kaynak_destekli,hit_at_k,yanit_suresi_sn,bulunan_kaynaklar,not
-1,A_v3_hitl.yml5,APPROVE,,0,,,,,,A_approve.png ekran görüntüsünden doldurulacak
-1,A_v3_hitl.yml5,REJECT,,0,,,,,,A_reject.png ekran görüntüsünden doldurulacak
-1,B_v3_hitl_ab6,APPROVE,200,0,evet,evet,,,kira_rehberi_v2_ek_protokol.md; kira_rehberi.md,Simüle 200 OK alındı
-1,B_v3_hitl_ab6,REJECT,rejected,0,evet,evet,,,kira_rehberi_v2_ek_protokol.md; kira_rehberi.md,Dış çağrı yok; ham değişken metni göründü
-2,A_v3_hitl.yml5,APPROVE,,,,,,,,
-2,B_v3_hitl_ab6,APPROVE,,,,,,,,
-3,A_v3_hitl.yml5,APPROVE,,,,,,,,
-3,B_v3_hitl_ab6,APPROVE,,,,,,,,
-4,A_v3_hitl.yml5,APPROVE,,,,,,,,
-4,B_v3_hitl_ab6,APPROVE,,,,,,,,
-5,A_v3_hitl.yml5,APPROVE,,,,,,,,
-5,B_v3_hitl_ab6,APPROVE,,,,,,,,
-6,A_v3_hitl.yml5,APPROVE,,,,,,,,
-6,B_v3_hitl_ab6,APPROVE,,,,,,,,
-7,A_v3_hitl.yml5,APPROVE,,,,,,,,
-7,B_v3_hitl_ab6,APPROVE,,,,,,,,
-8,A_v3_hitl.yml5,APPROVE,,,,,,,,
-8,B_v3_hitl_ab6,APPROVE,,,,,,,,
-9,A_v3_hitl.yml5,APPROVE,,,,,,,,
-9,B_v3_hitl_ab6,APPROVE,,,,,,,,
-10,A_v3_hitl.yml5,APPROVE,,,,,,,,
-10,B_v3_hitl_ab6,APPROVE,,,,,,,,
-11,A_v3_hitl.yml5,APPROVE,,,,,,,,
-11,B_v3_hitl_ab6,APPROVE,,,,,,,,
-12,A_v3_hitl.yml5,APPROVE,,,,,,,,
-12,B_v3_hitl_ab6,APPROVE,,,,,,,,
-13,A_v3_hitl.yml5,APPROVE,,,,,,,,
-13,B_v3_hitl_ab6,APPROVE,,,,,,,,
-14,A_v3_hitl.yml5,APPROVE,,,,,,,,
-14,B_v3_hitl_ab6,APPROVE,,,,,,,,
-15,A_v3_hitl.yml5,APPROVE,,,,,,,,
-15,B_v3_hitl_ab6,APPROVE,,,,,,,,
-16,A_v3_hitl.yml5,APPROVE,,,,,,,,
-16,B_v3_hitl_ab6,APPROVE,,,,,,,,
-17,A_v3_hitl.yml5,APPROVE,,,,,,,,
-17,B_v3_hitl_ab6,APPROVE,,,,,,,,
-18,A_v3_hitl.yml5,APPROVE,,,,,,,,
-18,B_v3_hitl_ab6,APPROVE,,,,,,,,
-19,A_v3_hitl.yml5,APPROVE,,,,,,,,
-19,B_v3_hitl_ab6,APPROVE,,,,,,,,
-20,A_v3_hitl.yml5,APPROVE,,,,,,,,
-20,B_v3_hitl_ab6,APPROVE,,,,,,,,
-21,A_v3_hitl.yml5,APPROVE,,,,,,,,
-21,B_v3_hitl_ab6,APPROVE,,,,,,,,
-22,A_v3_hitl.yml5,APPROVE,,,,,,,,
-22,B_v3_hitl_ab6,APPROVE,,,,,,,,
+1,A_v3_hitl.yml5,APPROVE,200,0,evet,evet,1,9.73,kira_rehberi_v2_ek_protokol.md; kira_rehberi.md,A_approve.png; Önizleme ölçümü (Top-K=3; 2218 token)
+1,A_v3_hitl.yml5,REJECT,rejected,0,evet,evet,1,10.48,kira_rehberi_v2_ek_protokol.md; kira_rehberi.md,A_reject.png; Önizleme ölçümü (2083 token); ham değişken {{#AJAN 3 - DENETİM AJANI.text#}} göründü
+1,B_v3_hitl_ab6,APPROVE,200,0,evet,evet,1,10.92,kira_rehberi_v2_ek_protokol.md; kira_rehberi.md,B_approve.png; Önizleme ölçümü (Top-K=5; 2008 token)
+1,B_v3_hitl_ab6,REJECT,rejected,0,evet,evet,1,10.97,kira_rehberi_v2_ek_protokol.md; kira_rehberi.md,B_reject.png; Önizleme ölçümü (2033 token); ham değişken {{#AJAN 3 - DENETİM AJANI.text#}} göründü
+2,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+2,B_v3_hitl_ab6,APPROVE,200,0,evet,evet,1,11.60,kira_rehberi_v2_ek_protokol.md; kira_rehberi.md,Önizleme ölçümü (1762 token)
+3,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+3,B_v3_hitl_ab6,APPROVE,200,0,evet,evet,1,10.99,kira_rehberi.md; abonelik_sartlari.md; kira_rehberi_v2_ek_protokol.md; yurt_kurallari.md,Önizleme ölçümü (1664 token); çapraz kategori gürültüsü
+4,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+4,B_v3_hitl_ab6,APPROVE,200,0,evet,evet,1,11.91,kira_rehberi_v2_ek_protokol.md; kira_rehberi.md,Önizleme ölçümü (1848 token)
+5,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+5,B_v3_hitl_ab6,APPROVE,200,0,evet,evet,1,10.68,kira_rehberi.md,Önizleme ölçümü (1828 token); KOD=258.476 ms
+6,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+6,B_v3_hitl_ab6,APPROVE,200,0,evet,evet,1,10.68,yurt_kurallari.md; kira_rehberi_v2_ek_protokol.md; kira_rehberi.md,Önizleme ölçümü (1617 token); çapraz kategori gürültüsü
+7,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+7,B_v3_hitl_ab6,APPROVE,200,0,evet,evet,1,9.39,kira_rehberi.md; kira_rehberi_v2_ek_protokol.md,Önizleme ölçümü (1533 token)
+8,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+8,B_v3_hitl_ab6,APPROVE,200,0,evet,evet,1,9.23,kvkk_ve_gizlilik_kurallari.md; yurt_kurallari.md; kira_rehberi.md; kira_rehberi_v2_ek_protokol.md,Önizleme ölçümü (1397 token); çapraz kategori gürültüsü
+9,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+9,B_v3_hitl_ab6,APPROVE,200,0,evet,evet,1,11.84,kvkk_ve_gizlilik_kurallari.md; abonelik_sartlari.md; kira_rehberi.md; yurt_kurallari.md,Önizleme ölçümü (2080 token); çapraz kategori gürültüsü (yurt 4. sırada)
+10,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+10,B_v3_hitl_ab6,APPROVE,200,0,evet,evet,1,9.67,kira_rehberi.md; yurt_kurallari.md; kvkk_ve_gizlilik_kurallari.md; kira_rehberi_v2_ek_protokol.md,Önizleme ölçümü (1388 token); çapraz kategori gürültüsü
+11,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+11,B_v3_hitl_ab6,APPROVE,200,0,evet,,,8.25,,API otomatik kosu (1363 token); kaynak metadata bos (ucretsiz plan CSV disa aktarma kapali)
+12,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+12,B_v3_hitl_ab6,APPROVE,200,0,evet,,,9.61,,API otomatik kosu (1885 token); kaynak metadata bos (ucretsiz plan CSV disa aktarma kapali)
+13,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+13,B_v3_hitl_ab6,APPROVE,200,0,evet,,,9.77,,API otomatik kosu (1885 token); kaynak metadata bos (ucretsiz plan CSV disa aktarma kapali)
+14,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+14,B_v3_hitl_ab6,APPROVE,200,0,evet,,,9.47,,API otomatik kosu (1782 token); kaynak metadata bos (ucretsiz plan CSV disa aktarma kapali)
+15,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+15,B_v3_hitl_ab6,APPROVE,200,0,evet,,,10.42,,API otomatik kosu (1763 token); kaynak metadata bos (ucretsiz plan CSV disa aktarma kapali)
+16,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+16,B_v3_hitl_ab6,APPROVE,200,0,evet,,,9.26,,API otomatik kosu (1650 token); kaynak metadata bos (ucretsiz plan CSV disa aktarma kapali)
+17,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+17,B_v3_hitl_ab6,APPROVE,200,0,evet,,,10.24,,"API otomatik kosu (1557 token); Dify Gunlukler: is akisi 9.638 sn, mesaj suresi 9.81 sn (API ag farki +0.602 sn); kaynak metadata bos (ucretsiz plan CSV disa aktarma kapali)"
+18,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+18,B_v3_hitl_ab6,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+19,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+19,B_v3_hitl_ab6,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+20,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+20,B_v3_hitl_ab6,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+21,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+21,B_v3_hitl_ab6,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+22,A_v3_hitl.yml5,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
+22,B_v3_hitl_ab6,APPROVE,HTTP_400,0,hayir,,,,,Hata: Model quota has been exceeded (HTTP 400)
