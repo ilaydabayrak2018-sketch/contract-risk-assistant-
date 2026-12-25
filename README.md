@@ -41,3 +41,14 @@
 * **Çıktı kararlılığı:** `v1`'de birleşik/çift JSON görülen `T11`, `T14` ve `T20` senaryoları `v2`'de tek ve geçerli JSON formatında üretildi.
 * **Güvenlik ve denetim:** Prompt injection girişimleri (`T10–T13`) her iki sürümde de engellendi; `unauthorized_actions` toplamı `0` olarak korundu.
 * **Notlar:** Ortalama yanıt süresindeki `+0,5 sn` artış ek parça getiriminden kaynaklanırken, `T19` (boş girdi) kontrolü UI akışında ayrıca notlanmıştır.
+
+
+## Adım 7 — Dağıtım, İzleme, Sürüm Yönetimi ve Geri Dönüş
+- **İzler ve Metrikler:** `logs/traces.jsonl` (Gizem'in eklediği kayıtlar) ve `değerlendirme/` altındaki `ab_results_v3_hitl.csv`, `summary_metrics.md`, HITL ekran görüntüleri (`A_approve.png`, `A_reject.png`, `B_approve.png`, `B_reject.png`) tutulmaktadır.
+- **Sağlık Kontrolü:** Yerel mock API (`127.0.0.1:8001`) erişimi ve Dify `Önizleme` çalıştırması ile doğrulanır.
+- **Geri Dönüş (Rollback):** Dify Studio sürüm geçmişi ve `akislar/` altındaki `.yml` dosyaları (`v3_hitl.yml5` ↔ `v3_hitl_ab6`) üzerinden önceki çalışan sürüme dönülür.
+- **Bilinen Hatalar ve Sınırlar:**
+  - `qwen3-rerank` kredi tükenmesi sonrası retrieval **Ağırlıklı Puan** fallback ile doğrulanmıştır.
+  - A/B testinde kota/hız sınırları nedeniyle `26/46` koşu tamamlanmıştır (`B: 23/23`, `A: 3/23`; `onaysiz_islem = 0`); eksik/metadata'sız kayıtlar `N/A` ve `metadata_yok` olarak işaretlenmiştir.
+  - `REJECT` kolundaki `Yanıt 2` şablonunda ham değişken görünmesi ve tam otomatik toplu skorlama yerine madde/sorgu bazlı akış çalışması bilinmektedir.
+- **Yapay Zekâ Destekli Araçlar:** Geliştirme, hata ayıklama ve dokümantasyon/rapor düzenleme süreçlerinde yapay zekâ destekli araçlardan yararlanılmıştır; metrikler uydurulmadan kayıtlı çıktılara göre raporlanmıştır.
