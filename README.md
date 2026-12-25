@@ -15,7 +15,7 @@ Kira sözleşmeleri, ev/yurt kuralları ve abonelik şartlarındaki riskli madde
 ## Modeller, Sürüm Sabitleme ve Geri Dönüş (Rollback)
 - **LLM:** Dify V3 güncel akışta **Gemini**; önceki A/B ve HITL ekran kayıtlarında **gpt-4o-mini**.
 - **Retrieval / Reranker:** Hibrit arama; vektör vs. hibrit/reranker sıralama değişimi `YZU Yapılacaklar.docx` kanıtlarıyla gösterildi, `qwen3-rerank` kredi tükenmesi sonrası **Ağırlıklı Puan** fallback ile doğrulandı.
-- **Sürüm Sabitleme & Geri Dönüş:** akislar/ altındaki Dify paketleri (Sozlesme Risk Asistani_v1.ifpkg, Sozlesme Risk Asistani v2.ifpkg, v3_hitl.yml5.ifpkg, v3_hitl_ab6.ifpkg) ve Dify Studio sürüm geçmişi üzerinden önceki çalışan sürüme dönülür.
+- **Sürüm Sabitleme & Geri Dönüş:** `akislar/` altındaki Dify paketleri (`Sozlesme Risk Asistani_v1.ifpkg`, `Sozlesme Risk Asistani v2.ifpkg`, `v3_hitl.yml5.ifpkg`, `v3_hitl_ab6.ifpkg`) ve Dify Studio sürüm geçmişi üzerinden önceki çalışan sürüme dönülür.
 - **Sağlık Kontrolü:** Mock API erişimi ve Dify `Önizleme` çalıştırması ile kontrol edilir.
 
 ## Sınırlar ve Bilinen Hatalar
@@ -26,4 +26,4 @@ Kira sözleşmeleri, ev/yurt kuralları ve abonelik şartlarındaki riskli madde
 
 ## Yapay Zekâ Destekli Araçlar
 - Geliştirme, hata ayıklama ve dokümantasyon/rapor düzenleme süreçlerinde yapay zekâ destekli araçlardan yararlanılmıştır; metrikler uydurulmadan kayıtlı çıktılara göre raporlanmıştır.
-- **Yapay Zekâ Destekli Araçlar:** Geliştirme, hata ayıklama ve dokümantasyon/rapor düzenleme süreçlerinde yapay zekâ destekli araçlardan yararlanılmıştır; metrikler uydurulmadan kayıtlı çıktılara göre raporlanmıştır.
+
