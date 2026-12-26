@@ -31,8 +31,8 @@ Kira sözleşmeleri, ev/yurt kuralları ve abonelik şartlarındaki riskli madde
   - Bilgi tabanı: `sozlesme_kurallari_v2_rerank` (`5` belge, `4` bağlantılı uygulama)
   - Parçalama / dizin yöntemi: `General` yığın yapısı, `Yüksek Kalite` dizin yöntemi
   - Arama ve Reranker: `Hibrit Arama` → `Ağırlıklı Puan` (`0.7` anlamsal / `0.3` anahtar kelime; `qwen3-rerank` kredi tükenmesi sonrası fallback ile doğrulandı). Vektör vs. hibrit/reranker sıralama değişimi `YZU Yapılacaklar.docx` kanıtlarıyla gösterildi.
-  - Varsayılan eşikler: `En İyi K = 3` (A/B karşılaştırmasında akış düğümleri üzerinden `Top-K = 3` ve `Top-K = 5` kullanılmıştır), `Skor Eşiği` kapalı (`0`).
-
+- Varsayılan eşikler: Bilgi tabanı varsayılanı `En İyi K = 3`, ana iş akışı (`v3_hitl_ab7_strict.ifpkg`) Knowledge Retrieval düğüm ayarı `top_k: 5` (A/B ve geri alım karşılaştırmalarında `Top-K = 3` ve `Top-K = 5` sınanmıştır); `Skor Eşiği` kapalı (`0`).
+  
 - **Sürüm Sabitleme & Geri Dönüş:**
   - En güncel denetim/tutarlılık sürümü: `akislar/v3_hitl_ab7_strict.ifpkg` (Dify Cloud arayüzünde uygulama adı değiştirilmediği için `v3_hitl_ab6_fixed` başlığıyla görünmektedir; `YANIT 1` / `YANIT 2` şablon düzeltmesi üzerine `Ajan 1–3` `BELLEK` kapatıldı, `Ajan 3` `USER` alanına `Başlat → query` eklendi ve `hukum_etiketi` / `soruya_cevap` kuralları tanımlandı). Bu sürüm `T01–T20` senaryo testleriyle doğrulandı (`11/20` Geçti, `7/20` Kısmen Geçti, `2/20` Kaldı).
   - Önceki düzeltilmiş akış: `akislar/v3_hitl_ab6_fixed.ifpkg` (`YANIT 1` düğümüne `AJAN 3 - DENETİM AJANI` çıktısı eklendi; `YANIT 2` düğümündeki ham `{{#AJAN 3 - DENETİM AJANI.text#}}` şablon hatası düzeltildi). Bu sürüm tam 46'lı A/B koşusu yerine hedefli duman testleriyle (`T01` onay/ret, `T05`, `T11`, `T13`, `T15`) doğrulandı.
