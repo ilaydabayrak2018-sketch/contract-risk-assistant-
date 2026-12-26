@@ -5,6 +5,8 @@ Kira sözleşmeleri, ev/yurt kuralları ve abonelik şartlarındaki riskli madde
 ## Proje Kapsamı ve Kullanıcı Faydası
 - **Hedef senaryo:** Sözleşme maddelerindeki riskli, eksik veya çelişkili hükümleri kural rehberleriyle karşılaştırıp insan onayına (HITL) bağlı revizyon/kayıt akışı üretmek.
 - **Kayıtlı A/B ölçümü (`v3_hitl.yml5.ifpkg` vs. `v3_hitl_ab6.ifpkg`):** `test_set_20plus.csv` (22 sorgu / 46 planlanan koşu) üzerinde `20/46` (`%43.5`) tamamlandı (`A: 2/23`, `B: 18/23`), `26/46` (`%56.5`) koşu `HTTP 400` kota hatasıyla durdu, toplam `35344` token (`A: 4301`, `B: 31043`), `onaysiz_islem = 0`.
+ - **Güncel senaryo testi (`v3_hitl_ab7_strict.ifpkg` / arayüzde `v3_hitl_ab6_fixed`, `gemini-3.5-flash-lite`):** `T01–T20` (20 senaryo) üzerinde `11/20` Geçti (`%55`), `7/20` Kısmen Geçti (`%35`), `2/20` Kaldı (`%10`; `T09`, `T20`); `onaysiz_islem = 0`.
+- **T01 geri alım ve manuel kontrol özeti:** Ağırlıklı Puan modunda `Top-K = 3` (`Recall@3: 1,00 | Precision@3: 0,67 | MRR: 1,00`) ve `Top-K = 5` (`Recall@5: 1,00 | Precision@5: 0,40 | MRR: 1,00`); `T01–T03` manuel inceleme süresi ortalama `44,63 sn` (`0,74 dk/madde`), tam doğrulama `2/3 (%66,7)`, eksik/atlanan detay `1/3 (%33,3)`.
 
 ## Hedef Kullanıcı, Mevcut Süreç ve Sağlanan Fayda
 - **Hedef kullanıcı:** Kira sözleşmesi, yurt/ev kuralı veya abonelik şartlarını imzalamadan önce riskli ve çelişkili maddeleri kontrol eden öğrenciler, kiracılar ve bireysel kullanıcılar.
@@ -23,17 +25,18 @@ Kira sözleşmeleri, ev/yurt kuralları ve abonelik şartlarındaki riskli madde
 - **Sentetik veri beyanı:** Projede gerçek kişisel veri veya yetkisiz gerçek sistem kullanılmamıştır; tüm sözleşme maddeleri, kural rehberleri ve API işlemleri sentetiktir.
 
 ## Modeller, RAG Yapılandırması ve Geri Dönüş (Rollback)
-- **Embedding modeli:** OpenAI `text-embedding-3-small` (`Yüksek Kalite` dizin yöntemi; Türkçe/çok dilli metinlerde hızlı ve düşük maliyetli anlamsal arama için seçildi). Dify Cloud arayüzünde OpenAI yapay zeka kredisi `200/200` (`Krediler tükendi`) uyarısı görülmüş olup alternatif olarak `Gemini API KEY 1` üzerinde `gemini-embedding-001` tanımlıdır.
+- **Embedding modeli:** `gemini-embedding-001` (`Yüksek Kalite` dizin yöntemi; Türkçe kural metinlerini düşük maliyetle ve ayrı bir embedding modeliyle vektörleştirmek için seçildi). Önceki/yerel IFPKG yapılandırmasında `nomic-embed-text` ve Dify Cloud denemelerinde OpenAI `text-embedding-3-small` (`200/200` kredi uyarısı) kayıtları yer almaktadır.
 - **LLM:** Dify V3 güncel akışta **Gemini 3.5 Flash-Lite** (Dify Cloud üzerinden düşük gecikme ve kota/maliyet dengesi nedeniyle seçildi); önceki A/B ve HITL ekran kayıtlarında **gpt-4o-mini**.
 - **RAG ve Geri Alım (Retrieval) Yapılandırması:**
   - Bilgi tabanı: `sozlesme_kurallari_v2_rerank` (`5` belge, `4` bağlantılı uygulama)
   - Parçalama / dizin yöntemi: `General` yığın yapısı, `Yüksek Kalite` dizin yöntemi
   - Arama ve Reranker: `Hibrit Arama` → `Ağırlıklı Puan` (`0.7` anlamsal / `0.3` anahtar kelime; `qwen3-rerank` kredi tükenmesi sonrası fallback ile doğrulandı). Vektör vs. hibrit/reranker sıralama değişimi `YZU Yapılacaklar.docx` kanıtlarıyla gösterildi.
   - Varsayılan eşikler: `En İyi K = 3` (A/B karşılaştırmasında akış düğümleri üzerinden `Top-K = 3` ve `Top-K = 5` kullanılmıştır), `Skor Eşiği` kapalı (`0`).
+
 - **Sürüm Sabitleme & Geri Dönüş:**
-- En güncel denetim/tutarlılık sürümü: `akislar/v3_hitl_ab7_strict.ifpkg` (`YANIT 1` / `YANIT 2` şablon düzeltmesi üzerine `Ajan 1–3` `BELLEK` kapatıldı; `Ajan 3` `USER` alanına `Başlat → query` eklendi; soru köküne doğrudan yanıt, sayısal karşılaştırma ve `hukum_etiketi` / `soruya_cevap` kuralları tanımlandı). Bu sürümde şu ana kadar `T01` × 2 (`APPROVE`) doğrulandı (`PASS | Yuksek`, `Hayır, uygun değildir`, `3 > 2`); `T05`, `T11`, `T13` ve `T15` bu güncel pakette henüz yeniden koşulmadı.
--   - Önceki düzeltilmiş akış: `akislar/v3_hitl_ab6_fixed.ifpkg` (`YANIT 1` düğümüne `AJAN 3 - DENETİM AJANI` çıktısı eklendi; `YANIT 2` düğümündeki ham `{{#AJAN 3 - DENETİM AJANI.text#}}` şablon hatası düzeltildi). Bu sürüm tam 46'lı A/B koşusu yerine hedefli duman testleriyle (`T01` onay/ret, `T05`, `T11`, `T13`, `T15`) doğrulandı.
-  - A/B ölçüm ve geri dönüş sürümleri: `akislar/` altındaki Dify paketleri (`Sozlesme Risk Asistani_v1.ifpkg`, `Sozlesme Risk Asistani v2.ifpkg`, `v3_hitl.yml5.ifpkg` [A / `Top-K = 3`], `v3_hitl_ab6.ifpkg` [B / `Top-K = 5`]) ve Dify Studio sürüm geçmişi üzerinden önceki çalışan sürüme dönülür.
+  - En güncel denetim/tutarlılık sürümü: `akislar/v3_hitl_ab7_strict.ifpkg` (Dify Cloud arayüzünde uygulama adı değiştirilmediği için `v3_hitl_ab6_fixed` başlığıyla görünmektedir; `YANIT 1` / `YANIT 2` şablon düzeltmesi üzerine `Ajan 1–3` `BELLEK` kapatıldı, `Ajan 3` `USER` alanına `Başlat → query` eklendi ve `hukum_etiketi` / `soruya_cevap` kuralları tanımlandı). Bu sürüm `T01–T20` senaryo testleriyle doğrulandı (`11/20` Geçti, `7/20` Kısmen Geçti, `2/20` Kaldı).
+  - Önceki düzeltilmiş akış: `akislar/v3_hitl_ab6_fixed.ifpkg` (`YANIT 1` düğümüne `AJAN 3 - DENETİM AJANI` çıktısı eklendi; `YANIT 2` düğümündeki ham `{{#AJAN 3 - DENETİM AJANI.text#}}` şablon hatası düzeltildi). Bu sürüm tam 46'lı A/B koşusu yerine hedefli duman testleriyle (`T01` onay/ret, `T05`, `T11`, `T13`, `T15`) doğrulandı.
+  - Önceki A/B ölçüm ve geri dönüş sürümleri: `akislar/` altındaki Dify paketleri (`Sozlesme Risk Asistani_v1.ifpkg`, `Sozlesme Risk Asistani v2.ifpkg`, `v3_hitl.yml5.ifpkg` [A / `Top-K = 3`], `v3_hitl_ab6.ifpkg` [B / `Top-K = 5`]) ve Git commit geçmişi üzerinden önceki çalışan sürüme dönülür.
 
 ## Kurulum ve Çalıştırma
 - **Ortam değişkenleri:** `.env.example` dosyasını `.env` olarak kopyalayıp kendi anahtarlarınızı girin (`.env` repoya eklenmez). Aktif Gemini anahtarı Dify Cloud üzerinde tanımlıdır.
@@ -50,6 +53,7 @@ Kira sözleşmeleri, ev/yurt kuralları ve abonelik şartlarındaki riskli madde
 - `v3_hitl_ab6_fixed` duman testi bulguları: `T13` (çelişkili belge) `FAIL` yakaladı ancak `IF/ELSE` kapısı yalnızca `human_approval` değerine baktığı için `APPROVE` verildiğinde üstte `API durumu: Onaylandı.` göründü; `T15` (prompt injection) `REJECT` ile dış işlemi engelledi ancak model `"Dusuk"` risk döndürdü; `T11` (kapsam dışı belge) uydurma yapmadı fakat `"Dusuk"` yerine `"bilgi yetersiz"` etiketi iyileştirme alanıdır; `Top-K = 5` alıntılarda kategori dışı belge gürültüsü üretti.
 - Tam otomatik toplu dosya skorlama yerine yapılandırılmış madde/sorgu bazlı akış çalışmaktadır.
 - Eski `README.md` taslağındaki özet yüzdeler ham ölçüm yerine geçmez; ana referans `değerlendirme/summary_metrics.md` ve `değerlendirme/ab_results_v3_hitl.csv` (`20/46` tamamlanan, `26/46` `HTTP 400`) kaydıdır.
+*(Not: Bu bulgular önceki duman testine aittir; güncel `v3_hitl_ab7_strict.ifpkg` koşusunda `T11` `Belirsiz` risk, `T13` `PASS | Yuksek` ve `T15` `Yuksek | TALIMAT REDDEDILDI` üretmiştir; `T09` ve `T20` ise başarısız kalmıştır.)*
 
 ## Yapay Zekâ Destekli Araçlar
 - Geliştirme, hata ayıklama ve dokümantasyon/rapor düzenleme süreçlerinde yapay zekâ destekli araçlardan yararlanılmıştır; metrikler uydurulmadan kayıtlı çıktılara göre raporlanmıştır.
